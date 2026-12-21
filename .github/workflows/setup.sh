@@ -57,7 +57,7 @@ case "${RUNNER_OS}" in
   ;;
 
 "Windows")
-  retry 5 choco install --yes --allow-empty-checksums pkgconfiglite zip
+  retry 5 choco install --yes --allow-empty-checksums pkgconfiglite zip unzip
   _build/windows/setup_oracle_x64.sh
 
   mkdir -p /usr/local/lib/pkgconfig/
