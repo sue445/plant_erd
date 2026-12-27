@@ -4,8 +4,11 @@
 ## [v1.0.0](https://github.com/sue445/plant_erd/releases/tag/v1.0.0)
 [full changelog](https://github.com/sue445/plant_erd/compare/v0.4.13...v1.0.0)
 
-**BREAKING CHANGE:** Starting with v1.0.0, plant_erd supports only Linux, Windows, and macOS.
-We no longer publish binaries for FreeBSD, NetBSD, or OpenBSD.
+> [!WARNING]
+> **BREAKING CHANGE**
+>
+> Starting with v1.0.0, plant_erd supports only Linux, Windows, and macOS.
+> We no longer publish binaries for FreeBSD, NetBSD, or OpenBSD.
 
 * build: switch `plant_erd-oracle` to purego with `go-oci8` v0.2.0
   * Building `plant_erd-oracle` no longer requires a C compiler or the Oracle SDK.
