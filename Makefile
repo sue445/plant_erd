@@ -9,6 +9,8 @@ LDFLAGS := "-s -w -X \"main.Version=$(VERSION)\" -X \"main.Revision=$(REVISION)\
 
 .DEFAULT_GOAL := bin/$(NAME)
 
+bin/plant_erd-oracle: export CGO_ENABLED = 0
+
 bin/%: cmd/%/main.go
 	go build -ldflags=$(LDFLAGS) -o bin/$(NAME) -o $@ $<
 
@@ -24,7 +26,7 @@ gox-plant_erd:
 
 .PHONY: gox-plant_erd-oracle
 gox-plant_erd-oracle:
-	gox -osarch="$${GOX_OSARCH}" -ldflags=$(LDFLAGS) -output="bin/$(NAME)-oracle_{{.OS}}_{{.Arch}}" -cgo $(PACKAGE)/cmd/plant_erd-oracle
+	gox -osarch="$${GOX_OSARCH}" -ldflags=$(LDFLAGS) -output="bin/$(NAME)-oracle_{{.OS}}_{{.Arch}}" $(PACKAGE)/cmd/plant_erd-oracle
 
 .PHONY: zip
 zip:
