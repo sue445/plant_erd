@@ -13,8 +13,6 @@ on:
       - reopened
     paths:
       # common
-      - ".github/workflows/setup.sh"
-      - "_build/**"
       - "adapter/**"
       - "cmd/**"
       - "db/**"
@@ -25,11 +23,6 @@ on:
 
       # only build.yml
       - ".github/workflows/build.yml"
-
-env:
-  PKG_CONFIG_PATH: /usr/local/lib/pkgconfig/
-  LD_LIBRARY_PATH: /opt/oracle/instantclient
-
 jobs:
   gox:
     name: gox
@@ -133,20 +126,13 @@ jobs:
         arch:
           - amd64
           - 386
-        include:
-          - os: darwin
-            runner: macos-latest
-          - os: linux
-            runner: ubuntu-latest
-          - os: windows
-            runner: windows-latest
         exclude:
           - os: darwin
             arch: 386
           - os: windows
             arch: 386
 
-    runs-on: ${{ matrix.runner }}
+    runs-on: ubuntu-latest
 
     steps:
       - name: Check out code into the Go module directory
@@ -158,56 +144,12 @@ jobs:
           go-version-file: "go.mod"
         id: go
 
-      - name: Setup
-        shell: bash
-        run: |
-          set -xe
-
-          if [ "${RUNNER_OS}" = "Windows" ]; then
-            export LD_LIBRARY_PATH="C:${LD_LIBRARY_PATH}"
-          fi
-
-          .github/workflows/setup.sh
-
-          pkg-config --cflags --libs oci8
-        env:
-          RUNNER_OS: ${{ runner.os }}
-          TARGET_OS: ${{ matrix.os }}
-          TARGET_ARCH: ${{ matrix.arch }}
-
       - name: make package
-        shell: bash
         run: |
-          set -xe
-
-          if [ "${RUNNER_OS}" = "Windows" ]; then
-            export LD_LIBRARY_PATH="C:${LD_LIBRARY_PATH}"
-
-            # Convert "C:\Users\runneradmin\go" to "/c/Users/runneradmin/go"
-            export GOPATH=`go env GOPATH | sed 's!C:\\\\!/c/!g' | sed 's!\\\\!/!g'`
-          else
-            export GOPATH=`go env GOPATH`
-          fi
-
-          export PATH=$GOPATH/bin:$PATH
-
           go install github.com/mitchellh/gox@latest
-
-          if [ -n "${GOX_CC}" ]; then
-            which $GOX_CC
-            export CC=$GOX_CC
-          fi
-          if [ -n "${GOX_CXX}" ]; then
-            which $GOX_CXX
-            export CXX=$GOX_CXX
-          fi
           make clean gox-plant_erd-oracle zip
-
         env:
-          RUNNER_OS: ${{ runner.os }}
           GOX_OSARCH: ${{ matrix.os }}/${{ matrix.arch }}
-          GOX_CC: ${{ matrix.cc }}
-          GOX_CXX: ${{ matrix.cxx }}
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v7.0.2

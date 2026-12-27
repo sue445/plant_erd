@@ -86,7 +86,7 @@ Download latest binary from https://github.com/sue445/plant_erd/releases and `ch
 * `plant_erd-oracle` : for Oracle
 
 ### Setup for `plant_erd-oracle`
-`plant_erd-oracle` requires Basic Package or Basic Light Package in [Oracle Instant Client](https://www.oracle.com/database/technologies/instant-client.html)
+Building `plant_erd-oracle` with `make build-oracle` requires no C compiler or Oracle SDK. Connecting to Oracle requires the Basic Package or Basic Light Package in [Oracle Instant Client](https://www.oracle.com/database/technologies/instant-client.html)
 
 #### Example (Linux)
 ```bash
@@ -109,30 +109,6 @@ e.g.
 
 ```bash
 brew install InstantClientTap/instantclient/instantclient-basiclite
-
-OCI8_PREFIX="$(brew --prefix)/lib/"
-echo $OCI8_PREFIX
-
-vi oci8.pc
-```
-
-`oci8.pc` is following. (Replace `__REPLACE_WITH_OCI8_PREFIX__` with `$OCI8_PREFIX` )
-
-```
-prefix=__REPLACE_WITH_OCI8_PREFIX__
-libdir=${prefix}
-includedir=${prefix}/sdk/include/
-
-Name: oci8
-Description: Oracle Instant Client
-Version: 19.8
-Libs: -L${libdir} -lclntsh
-Libs.private:
-Cflags: -I${includedir}
-```
-
-```bash
-cp oci8.pc "$(brew --prefix)/lib/pkgconfig/"
 ```
 
 #### Example (Windows)
