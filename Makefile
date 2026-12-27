@@ -9,7 +9,7 @@ LDFLAGS := "-s -w -X \"main.Version=$(VERSION)\" -X \"main.Revision=$(REVISION)\
 
 .DEFAULT_GOAL := bin/$(NAME)
 
-bin/plant_erd-oracle: export CGO_ENABLED = 0
+bin/plant_erd bin/plant_erd-oracle: export CGO_ENABLED = 0
 
 bin/%: cmd/%/main.go
 	go build -ldflags=$(LDFLAGS) -o bin/$(NAME) -o $@ $<
