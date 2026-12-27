@@ -2,7 +2,7 @@
 ERD exporter with [PlantUML](https://plantuml.com/) and [mermaid](https://mermaid-js.github.io/mermaid/) format
 
 [![test](https://github.com/sue445/plant_erd/actions/workflows/test.yml/badge.svg)](https://github.com/sue445/plant_erd/actions/workflows/test.yml)
-[![build](https://github.com/sue445/plant_erd/actions/workflows/build.yml/badge.svg)](https://github.com/sue445/plant_erd/actions/workflows/build.yml)
+[![goreleaser](https://github.com/sue445/plant_erd/actions/workflows/goreleaser.yml/badge.svg)](https://github.com/sue445/plant_erd/actions/workflows/goreleaser.yml)
 [![Coverage Status](https://coveralls.io/repos/github/sue445/plant_erd/badge.svg?branch=master)](https://coveralls.io/github/sue445/plant_erd?branch=master)
 [![Maintainability](https://qlty.sh/gh/sue445/projects/plant_erd/maintainability.svg)](https://qlty.sh/gh/sue445/projects/plant_erd)
 

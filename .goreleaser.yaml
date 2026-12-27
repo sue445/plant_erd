@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+version: 2
+
+builds:
+  - id: plant_erd
+    main: ./cmd/plant_erd
+    binary: plant_erd_{{ .Os }}_{{ .Arch }}
+    env: &env
+      - CGO_ENABLED=0
+    ldflags: &ldflags
+      - -s -w -X "main.Version={{ .Tag }}" -X "main.Revision={{ .ShortCommit }}"
+    targets:
+      - linux_amd64
+      - linux_386
+      - linux_arm_6
+      - windows_amd64
+      - windows_386
+      - darwin_amd64
+      - darwin_arm64
+
+  - id: plant_erd-oracle
+    main: ./cmd/plant_erd-oracle
+    binary: plant_erd-oracle_{{ .Os }}_{{ .Arch }}
+    env: *env
+    ldflags: *ldflags
+    targets:
+      - linux_amd64
+      - linux_386
+      - windows_amd64
+      - darwin_amd64
+
+archives:
+  - id: plant_erd
+    ids: [plant_erd]
+    formats: [zip]
+    name_template: 'plant_erd_{{ .Os }}_{{ .Arch }}{{ if eq .Os "windows" }}.exe{{ end }}'
+    files: [none*]
+  - id: plant_erd-oracle
+    ids: [plant_erd-oracle]
+    formats: [zip]
+    name_template: 'plant_erd-oracle_{{ .Os }}_{{ .Arch }}{{ if eq .Os "windows" }}.exe{{ end }}'
+    files: [none*]
+
+changelog:
+  use: github-native
+
+release:
+  prerelease: auto

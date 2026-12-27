@@ -1,5 +1,4 @@
 # Requirements: git, go, vgo
-PACKAGE  := github.com/sue445/plant_erd
 NAME     := plant_erd
 VERSION  := $(shell cat VERSION)
 REVISION := $(shell git rev-parse --short HEAD)
@@ -19,24 +18,6 @@ build: bin/plant_erd
 
 .PHONY: build-oracle
 build-oracle: bin/plant_erd-oracle
-
-.PHONY: gox-plant_erd
-gox-plant_erd:
-	gox -osarch="$${GOX_OSARCH}" -ldflags=$(LDFLAGS) -output="bin/$(NAME)_{{.OS}}_{{.Arch}}" $(PACKAGE)/cmd/plant_erd
-
-.PHONY: gox-plant_erd-oracle
-gox-plant_erd-oracle:
-	gox -osarch="$${GOX_OSARCH}" -ldflags=$(LDFLAGS) -output="bin/$(NAME)-oracle_{{.OS}}_{{.Arch}}" $(PACKAGE)/cmd/plant_erd-oracle
-
-.PHONY: zip
-zip:
-	cd bin ; \
-	for file in *; do \
-		zip $${file}.zip $${file} ; \
-	done
-
-.PHONY: gox_with_zip
-gox_with_zip: clean gox zip
 
 .PHONY: clean
 clean:
