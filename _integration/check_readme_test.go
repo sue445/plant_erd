@@ -6,7 +6,7 @@ import (
 	"log"
 	"os"
 	"os/exec"
-	"regexp"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -24,11 +24,17 @@ func TestReadme(t *testing.T) {
 		{
 			subCommand: "postgresql",
 		},
+		{
+			subCommand: "oracle",
+		},
 	}
 
 	readme := readFile("../README.md")
 	for _, tt := range tests {
 		t.Run(tt.subCommand, func(t *testing.T) {
+			if tt.subCommand == "oracle" && runtime.GOOS != "linux" && runtime.GOOS != "darwin" && runtime.GOOS != "windows" {
+				t.Skip("Oracle is unavailable on this platform")
+			}
 			out, err := exec.Command("../bin/plant_erd", tt.subCommand, "--help").Output()
 
 			if assert.NoError(t, err) {
@@ -40,22 +46,6 @@ func TestReadme(t *testing.T) {
 				assert.Contains(t, readme, subCommandHelp)
 			}
 		})
-	}
-}
-
-func TestReadme_Oracle(t *testing.T) {
-	readme := readFile("../README.md")
-	out, err := exec.Command("../bin/plant_erd-oracle", "--help").Output()
-
-	if assert.NoError(t, err) {
-		commandHelp := strings.TrimSpace(string(out))
-
-		t.Log("$ ../bin/plant_erd-oracle --help")
-		fmt.Println(commandHelp)
-
-		re := regexp.MustCompile(`v[^ ]+ \(build\. [0-9a-z]+\)`)
-		commandHelp = re.ReplaceAllString(commandHelp, "vX.X.X (build. xxxxxxx)")
-		assert.Contains(t, readme, commandHelp)
 	}
 }
 

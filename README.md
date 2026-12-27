@@ -82,13 +82,10 @@ users ||--o{ articles : owns
 ## Setup
 Download latest binary from https://github.com/sue445/plant_erd/releases and `chmod 755`
 
-* `plant_erd` : for SQLite3, MySQL and PostgreSQL
-* `plant_erd-oracle` : for Oracle
-
 On NetBSD and OpenBSD, `plant_erd` supports amd64 only.
 
-### Setup for `plant_erd-oracle`
-Building `plant_erd-oracle` with `make build-oracle` requires no C compiler or Oracle SDK. Connecting to Oracle requires the Basic Package or Basic Light Package in [Oracle Instant Client](https://www.oracle.com/database/technologies/instant-client.html)
+### Oracle setup
+The `plant_erd oracle` command is available on Linux, macOS and Windows. Connecting to Oracle requires the Basic Package or Basic Light Package in [Oracle Instant Client](https://www.oracle.com/database/technologies/instant-client.html)
 
 #### Example (Linux)
 ```bash
@@ -117,7 +114,7 @@ brew install InstantClientTap/instantclient/instantclient-basiclite
 1. Go to https://www.oracle.com/database/technologies/instant-client/winx64-64-downloads.html
 2. Download `instantclient-basic-windows.x64-19.5.0.0.0dbru.zip` or `instantclient-basiclite-windows.x64-19.5.0.0.0dbru.zip`
 3. Extract zip
-4. Move `plant_erd-oracle` to same directory as `oci.dll`
+4. Move `plant_erd` to same directory as `oci.dll`
 
 ## Usage
 ### SQLite3
@@ -195,31 +192,27 @@ OPTIONS:
 
 ### Oracle
 ```bash
-$ ./plant_erd-oracle --help
+$ ./plant_erd oracle --help
 NAME:
-   plant_erd-oracle - ERD exporter with PlantUML and Mermaid format (for oracle)
+   plant_erd oracle - Generate ERD from Oracle
 
 USAGE:
-   plant_erd-oracle [global options]
+   plant_erd oracle [options]
 
-VERSION:
-   vX.X.X (build. xxxxxxx)
-
-GLOBAL OPTIONS:
-   --file FILE, -f FILE              FILE for output (default: stdout)
-   --table TABLE, -t TABLE           Output only tables within a certain distance adjacent to each other with foreign keys from a specific TABLE
+OPTIONS:
    --distance DISTANCE, -d DISTANCE  Output only tables within a certain DISTANCE adjacent to each other with foreign keys from a specific table (default: 0)
-   --skip-index, -i                  Whether don't print index to ERD. This option is used only --format=plant_uml
-   --skip-table string, -s string    Skip generating table by using regex patterns
+   --file FILE, -f FILE              FILE for output (default: stdout)
    --format string                   Output format (plant_uml, mermaid. default:plant_uml)
-   --show-comment                    Show column comment. This option is used only --format=mermaid
-   --user USER                       Oracle USER
-   --password PASSWORD               Oracle PASSWORD [$ORACLE_PASSWORD]
    --host HOST                       Oracle HOST (default: "localhost")
+   --password PASSWORD               Oracle PASSWORD [$ORACLE_PASSWORD]
    --port PORT                       Oracle PORT (default: 1521)
    --service SERVICE                 Oracle SERVICE name
+   --show-comment                    Show column comment. This option is used only --format=mermaid
+   --skip-index, -i                  Whether don't print index to ERD. This option is used only --format=plant_uml
+   --skip-table string, -s string    Skip generating table by using regex patterns
+   --table TABLE, -t TABLE           Output only tables within a certain distance adjacent to each other with foreign keys from a specific TABLE
+   --user USER                       Oracle USER
    --help, -h                        show help
-   --version, -v                     print the version
 ```
 
 ## About `--table` and `--distance`
@@ -257,5 +250,4 @@ make test
 ## License
 The program is available as open source under the terms of the [MIT License](http://opensource.org/licenses/MIT).
 
-But `plant_erd-oracle` contains [Oracle Instant Client](https://www.oracle.com/database/technologies/instant-client.html).
-Oracle Instant Client is under [OTN License](https://www.oracle.com/downloads/licenses/distribution-license.html).
+Oracle Instant Client is installed separately and is under [OTN License](https://www.oracle.com/downloads/licenses/distribution-license.html).

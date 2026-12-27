@@ -11,8 +11,8 @@ LDFLAGS := "-s -w -X \"main.Version=$(VERSION)\" -X \"main.Revision=$(REVISION)\
 
 bin/plant_erd bin/plant_erd-oracle: export CGO_ENABLED = 0
 
-bin/%: cmd/%/main.go
-	go build -ldflags=$(LDFLAGS) -o bin/$(NAME) -o $@ $<
+bin/%: $(SRCS)
+	go build -ldflags=$(LDFLAGS) -o $@ ./cmd/$*
 
 .PHONY: build
 build: bin/plant_erd

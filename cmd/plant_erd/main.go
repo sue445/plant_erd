@@ -204,6 +204,8 @@ func main() {
 		},
 	}
 
+	addOracleCommand(command, generator)
+
 	// Sort commands
 	sort.Slice(command.Commands, func(i, j int) bool {
 		return command.Commands[i].Name < command.Commands[j].Name
