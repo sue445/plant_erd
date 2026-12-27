@@ -1,5 +1,20 @@
 ## Unreleased
-[full changelog](http://github.com/sue445/plant_erd/compare/v0.4.13...master)
+[full changelog](http://github.com/sue445/plant_erd/compare/v1.0.0...master)
+
+## [v1.0.0](https://github.com/sue445/plant_erd/releases/tag/v1.0.0)
+[full changelog](https://github.com/sue445/plant_erd/compare/v0.4.13...v1.0.0)
+
+**BREAKING CHANGE:** Starting with v1.0.0, plant_erd supports only Linux, Windows, and macOS.
+We no longer publish binaries for FreeBSD, NetBSD, or OpenBSD.
+
+* build: switch `plant_erd-oracle` to purego with `go-oci8` v0.2.0
+  * Building `plant_erd-oracle` no longer requires a C compiler or the Oracle SDK.
+  * https://github.com/sue445/plant_erd/pull/394
+* build!: migrate SQLite to pure Go with `modernc.org/sqlite` and drop unsupported BSD targets
+  * https://github.com/sue445/plant_erd/pull/395
+* ci!: migrate from gox and ghr to GoReleaser and drop BSD support
+  * https://github.com/sue445/plant_erd/pull/397
+* Update dependencies
 
 ## [v0.4.13](https://github.com/sue445/plant_erd/releases/tag/v0.4.13)
 [full changelog](http://github.com/sue445/plant_erd/compare/v0.4.12...v0.4.13)
