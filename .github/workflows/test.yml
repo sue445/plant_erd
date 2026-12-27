@@ -13,7 +13,6 @@ on:
     paths:
       # common
       - ".github/workflows/setup.sh"
-      - "_build/**"
       - "adapter/**"
       - "cmd/**"
       - "db/**"
@@ -30,8 +29,6 @@ on:
 
 env:
   TEST_ARGS: -coverprofile coverage.out -covermode atomic
-  PKG_CONFIG_PATH: /usr/local/lib/pkgconfig/
-  LD_LIBRARY_PATH: /opt/oracle/instantclient
 
 jobs:
   mysql:
@@ -67,13 +64,6 @@ jobs:
         with:
           go-version-file: "go.mod"
         id: go
-
-      - name: Setup
-        run: |
-          set -xe
-          .github/workflows/setup.sh
-        env:
-          RUNNER_OS: ${{ runner.os }}
 
       - name: Run test
         run: |
@@ -135,13 +125,6 @@ jobs:
           go-version-file: "go.mod"
         id: go
 
-      - name: Setup
-        run: |
-          set -xe
-          .github/workflows/setup.sh
-        env:
-          RUNNER_OS: ${{ runner.os }}
-
       - name: Run test
         run: |
           set -xe
@@ -185,12 +168,10 @@ jobs:
           go-version-file: "go.mod"
         id: go
 
-      - name: Setup
+      - name: Install Oracle Instant Client for tests
         run: |
-          set -xe
-          .github/workflows/setup.sh
-        env:
-          RUNNER_OS: ${{ runner.os }}
+          sudo .github/workflows/setup.sh
+          echo "LD_LIBRARY_PATH=/opt/oracle/instantclient" >> "$GITHUB_ENV"
 
       - name: Run test
         run: |
@@ -254,12 +235,10 @@ jobs:
           go-version-file: "go.mod"
         id: go
 
-      - name: Setup
+      - name: Install Oracle Instant Client for tests
         run: |
-          set -xe
-          .github/workflows/setup.sh
-        env:
-          RUNNER_OS: ${{ runner.os }}
+          sudo .github/workflows/setup.sh
+          echo "LD_LIBRARY_PATH=/opt/oracle/instantclient" >> "$GITHUB_ENV"
 
       - name: Run test
         run: |
@@ -315,13 +294,6 @@ jobs:
           go-version-file: "go.mod"
         id: go
 
-      - name: Setup
-        run: |
-          set -xe
-          .github/workflows/setup.sh
-        env:
-          RUNNER_OS: ${{ runner.os }}
-
       - name: golangci-lint
         uses: golangci/golangci-lint-action@v9.3.0
         with:
@@ -349,13 +321,6 @@ jobs:
           go-version-file: "go.mod"
         id: go
 
-      - name: Setup
-        run: |
-          set -xe
-          .github/workflows/setup.sh
-        env:
-          RUNNER_OS: ${{ runner.os }}
-
       - name: make integration_test
         run: |
           set -xe
@@ -374,13 +339,6 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7.0.1
-
-      - name: Setup
-        run: |
-          set -xe
-          .github/workflows/setup.sh
-        env:
-          RUNNER_OS: ${{ runner.os }}
 
       - uses: golang/govulncheck-action@v1.1.0
         with:
