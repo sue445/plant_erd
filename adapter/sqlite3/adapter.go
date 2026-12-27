@@ -20,7 +20,7 @@ func NewAdapter(name string) (*Adapter, Close, error) {
 	db, err := connect(name)
 
 	if err != nil {
-		return nil, nil, errors.WithStack(err)
+		return nil, nil, err
 	}
 
 	return &Adapter{DB: db}, db.Close, nil

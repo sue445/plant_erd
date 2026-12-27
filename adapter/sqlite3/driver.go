@@ -3,10 +3,12 @@
 package sqlite3
 
 import (
+	"github.com/cockroachdb/errors"
 	"github.com/jmoiron/sqlx"
 	_ "modernc.org/sqlite"
 )
 
 func connect(name string) (*sqlx.DB, error) {
-	return sqlx.Connect("sqlite", name)
+	db, err := sqlx.Connect("sqlite", name)
+	return db, errors.WithStack(err)
 }
