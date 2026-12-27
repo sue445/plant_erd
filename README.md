@@ -85,6 +85,8 @@ Download latest binary from https://github.com/sue445/plant_erd/releases and `ch
 * `plant_erd` : for SQLite3, MySQL and PostgreSQL
 * `plant_erd-oracle` : for Oracle
 
+On NetBSD and OpenBSD, `plant_erd` supports amd64 only.
+
 ### Setup for `plant_erd-oracle`
 Building `plant_erd-oracle` with `make build-oracle` requires no C compiler or Oracle SDK. Connecting to Oracle requires the Basic Package or Basic Light Package in [Oracle Instant Client](https://www.oracle.com/database/technologies/instant-client.html)
 
@@ -119,8 +121,6 @@ brew install InstantClientTap/instantclient/instantclient-basiclite
 
 ## Usage
 ### SQLite3
-SQLite3 is unavailable on NetBSD (386 and ARM 32-bit) and OpenBSD (386) because modernc.org/sqlite does not support these targets.
-
 ```
 $ ./plant_erd sqlite3 --help
 NAME:
