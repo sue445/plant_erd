@@ -151,12 +151,21 @@ jobs:
     runs-on: ubuntu-latest
 
     services:
-      oracle:
+      oracle: &oracle
         image: deepdiver/docker-oracle-xe-11g:2.0
         ports:
           - 1521
         env:
           ORACLE_SYSTEM_PASSWORD: oracle
+        options: >-
+          --health-cmd "export ORACLE_HOME=/u01/app/oracle/product/11.2.0/xe &&
+          export LD_LIBRARY_PATH=$ORACLE_HOME/lib &&
+          echo 'SELECT 1 AS ready FROM dual;' |
+          $ORACLE_HOME/bin/sqlplus -L -s system/$ORACLE_SYSTEM_PASSWORD@//localhost:1521/xe |
+          grep -qE '^[[:space:]]*1[[:space:]]*$'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 24
 
     steps:
       - name: Check out code into the Go module directory
@@ -218,12 +227,7 @@ jobs:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
 
-      oracle:
-        image: deepdiver/docker-oracle-xe-11g:2.0
-        ports:
-          - 1521
-        env:
-          ORACLE_SYSTEM_PASSWORD: oracle
+      oracle: *oracle
 
     steps:
       - name: Check out code into the Go module directory
