@@ -1,6 +1,8 @@
 ## Unreleased
 [full changelog](http://github.com/sue445/plant_erd/compare/v0.4.13...master)
 
+* **Breaking change:** Replace `plant_erd-oracle` with `plant_erd oracle`. Existing Oracle connection flags and `ORACLE_PASSWORD` still work.
+
 ## [v0.4.13](https://github.com/sue445/plant_erd/releases/tag/v0.4.13)
 [full changelog](http://github.com/sue445/plant_erd/compare/v0.4.12...v0.4.13)
 
