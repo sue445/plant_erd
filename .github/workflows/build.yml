@@ -32,10 +32,7 @@ jobs:
       matrix:
         os:
           - darwin
-          - freebsd
           - linux
-          - netbsd
-          - openbsd
           - windows
         arch:
           - amd64
@@ -49,13 +46,7 @@ jobs:
           - os: darwin
             arch: arm64
             runner: macos-latest
-          - os: freebsd
-            runner: ubuntu-latest
           - os: linux
-            runner: ubuntu-latest
-          - os: netbsd
-            runner: ubuntu-latest
-          - os: openbsd
             runner: ubuntu-latest
           - os: windows
             runner: ubuntu-latest
@@ -64,21 +55,7 @@ jobs:
             arch: arm
           - os: darwin
             arch: 386
-          - os: freebsd
-            arch: arm64
           - os: linux
-            arch: arm64
-          - os: netbsd
-            arch: 386
-          - os: netbsd
-            arch: arm
-          - os: netbsd
-            arch: arm64
-          - os: openbsd
-            arch: arm
-          - os: openbsd
-            arch: 386
-          - os: openbsd
             arch: arm64
           - os: windows
             arch: arm
