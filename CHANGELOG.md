@@ -4,7 +4,7 @@
 ## [v0.4.13](https://github.com/sue445/plant_erd/releases/tag/v0.4.13)
 [full changelog](http://github.com/sue445/plant_erd/compare/v0.4.12...v0.4.13)
 
-* Introduce gose
+* Introduce gosec
   * https://github.com/sue445/plant_erd/pull/384
 * Update dependencies
 
