@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"github.com/cockroachdb/errors"
 	"github.com/jmoiron/sqlx"
-	_ "github.com/mattn/go-sqlite3" // for sql
 	"github.com/sue445/plant_erd/db"
+	_ "modernc.org/sqlite" // for sql
 )
 
 // Adapter represents sqlite3 adapter
@@ -18,7 +18,7 @@ type Close func() error
 
 // NewAdapter returns a new Adapter instance
 func NewAdapter(name string) (*Adapter, Close, error) {
-	db, err := sqlx.Connect("sqlite3", name)
+	db, err := sqlx.Connect("sqlite", name)
 
 	if err != nil {
 		return nil, nil, errors.WithStack(err)

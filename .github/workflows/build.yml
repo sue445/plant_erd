@@ -69,9 +69,15 @@ jobs:
           - os: linux
             arch: arm64
           - os: netbsd
+            arch: 386
+          - os: netbsd
+            arch: arm
+          - os: netbsd
             arch: arm64
           - os: openbsd
             arch: arm
+          - os: openbsd
+            arch: 386
           - os: openbsd
             arch: arm64
           - os: windows
