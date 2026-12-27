@@ -6,7 +6,6 @@ import (
 	"log"
 	"os"
 	"os/exec"
-	"runtime"
 	"strings"
 	"testing"
 )
@@ -32,9 +31,6 @@ func TestReadme(t *testing.T) {
 	readme := readFile("../README.md")
 	for _, tt := range tests {
 		t.Run(tt.subCommand, func(t *testing.T) {
-			if tt.subCommand == "oracle" && runtime.GOOS != "linux" && runtime.GOOS != "darwin" && runtime.GOOS != "windows" {
-				t.Skip("Oracle is unavailable on this platform")
-			}
 			out, err := exec.Command("../bin/plant_erd", tt.subCommand, "--help").Output()
 
 			if assert.NoError(t, err) {
