@@ -66,6 +66,12 @@ jobs:
             arch: 386
           - os: freebsd
             arch: arm64
+          - os: freebsd
+            arch: arm
+          - os: freebsd
+            arch: amd64
+          - os: freebsd
+            arch: 386
           - os: linux
             arch: arm64
           - os: netbsd
@@ -76,6 +82,8 @@ jobs:
             arch: arm64
           - os: openbsd
             arch: arm
+          - os: openbsd
+            arch: amd64
           - os: openbsd
             arch: 386
           - os: openbsd
