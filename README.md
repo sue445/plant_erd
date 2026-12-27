@@ -2,7 +2,6 @@
 ERD exporter with [PlantUML](https://plantuml.com/) and [mermaid](https://mermaid-js.github.io/mermaid/) format
 
 [![test](https://github.com/sue445/plant_erd/actions/workflows/test.yml/badge.svg)](https://github.com/sue445/plant_erd/actions/workflows/test.yml)
-[![build](https://github.com/sue445/plant_erd/actions/workflows/build.yml/badge.svg)](https://github.com/sue445/plant_erd/actions/workflows/build.yml)
 [![Coverage Status](https://coveralls.io/repos/github/sue445/plant_erd/badge.svg?branch=master)](https://coveralls.io/github/sue445/plant_erd?branch=master)
 [![Maintainability](https://qlty.sh/gh/sue445/projects/plant_erd/maintainability.svg)](https://qlty.sh/gh/sue445/projects/plant_erd)
 
@@ -85,7 +84,7 @@ Download latest binary from https://github.com/sue445/plant_erd/releases and `ch
 * `plant_erd` : for SQLite3, MySQL and PostgreSQL
 * `plant_erd-oracle` : for Oracle
 
-On NetBSD and OpenBSD, `plant_erd` supports amd64 only.
+Prebuilt binaries are available for Linux, Windows and macOS.
 
 ### Setup for `plant_erd-oracle`
 Building `plant_erd-oracle` with `make build-oracle` requires no C compiler or Oracle SDK. Connecting to Oracle requires the Basic Package or Basic Light Package in [Oracle Instant Client](https://www.oracle.com/database/technologies/instant-client.html)
