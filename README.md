@@ -119,6 +119,8 @@ brew install InstantClientTap/instantclient/instantclient-basiclite
 
 ## Usage
 ### SQLite3
+SQLite3 is unavailable on NetBSD (386 and ARM 32-bit) and OpenBSD (386) because modernc.org/sqlite does not support these targets.
+
 ```
 $ ./plant_erd sqlite3 --help
 NAME:
