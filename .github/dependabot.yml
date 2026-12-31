@@ -43,3 +43,4 @@ updates:
     ignore:
       # Update with renovate
       - dependency-name: "github.com/deckarep/golang-set*"
+      - dependency-name: "github.com/urfave/cli*"

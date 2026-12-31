@@ -26,10 +26,11 @@
       "automerge": true
     },
     {
-      "description": "Disable all package updates except for golang-set",
+      "description": "Disable all package updates except for golang-set and urfave/cli",
       "enabled": false,
       "matchPackageNames": [
-        "!/^github.com/deckarep/golang-set(/.*)?$/"
+        "!/^github.com/deckarep/golang-set(/.*)?$/",
+        "!/^github.com/urfave/cli(/.*)?$/"
       ]
     }
   ]
