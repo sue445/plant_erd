@@ -10,7 +10,7 @@ require (
 	github.com/lib/pq v1.12.3
 	github.com/mattn/go-oci8 v0.2.0
 	github.com/stretchr/testify v1.12.1
-	github.com/urfave/cli/v3 v3.16.2
+	github.com/urfave/cli/v3 v3.17.1
 	modernc.org/sqlite v1.64.0
 )
 
