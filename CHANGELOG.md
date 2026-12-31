@@ -1,5 +1,12 @@
 ## Unreleased
-[full changelog](https://github.com/sue445/plant_erd/compare/v1.0.0...master)
+[full changelog](https://github.com/sue445/plant_erd/compare/v1.0.1...master)
+
+## [v1.0.1](https://github.com/sue445/plant_erd/releases/tag/v1.0.1)
+[full changelog](https://github.com/sue445/plant_erd/compare/v1.0.0...v1.0.1)
+
+* [CVE-2026-56852] build(deps): bump golang.org/x/text from 0.32.0 to 0.39.0
+  * https://github.com/sue445/plant_erd/pull/403
+* Update dependencies
 
 ## [v1.0.0](https://github.com/sue445/plant_erd/releases/tag/v1.0.0)
 [full changelog](https://github.com/sue445/plant_erd/compare/v0.4.13...v1.0.0)
